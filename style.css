@@ -1081,137 +1081,374 @@ section:not(.hero) {
   }
 }
 
-/* CONSISTENT EDITORIAL HEADINGS */
-.intro-heading h2 em, .values-heading h2 em, .faq-heading h2 em,
-.gallery-heading h2 em, .statement-section h2 em, .contact-inner h2 em,
-.services-heading h2 em { color: var(--white); }
+/* SERVICES — сохраняем общую редакционную стилистику */
+.services-section {
+  padding: 85px 7% 105px;
+  background: rgba(255,255,255,.018);
+}
 
-/* VALUES — ONE COHESIVE, RESTRAINED SYSTEM */
-.value-card, .value-card-blue, .value-card-clay {
+.services-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  padding: 65px 0 40px;
+}
+
+.services-heading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.8vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.services-heading p {
+  max-width: 290px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.service-card {
+  min-height: 230px;
+  position: relative;
+  padding: 28px;
+  border: 1px solid rgba(238,237,232,.14);
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(238,237,232,.38);
+}
+
+.service-number,
+.service-caption {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.service-card h3 {
+  margin: 42px 0 12px;
+  font: 400 24px var(--font-display);
+  color: var(--white);
+}
+
+.service-card p {
+  max-width: 270px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.service-caption {
+  position: absolute;
+  right: 26px;
+  bottom: 25px;
+}
+
+.services-note {
+  margin-top: 20px;
+  color: #85847e;
+  font-size: 10px;
+  letter-spacing: .4px;
+}
+
+/* Аккуратные карточки ценностей */
+.value-card,
+.value-card-blue,
+.value-card-clay {
   background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
   border: 1px solid rgba(238,237,232,.14);
   transition: transform .3s ease, border-color .3s ease, background .3s ease;
 }
+
 .value-card:hover {
   transform: translateY(-5px);
   border-color: rgba(238,237,232,.34);
   background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
 }
-.value-card .value-mark, .value-card-clay .value-mark { color: var(--blue); }
-.value-card h3 { color: var(--white); }
 
-/* SERVICES */
-.services-section { padding: 85px 7% 105px; background: rgba(255,255,255,.018); }
-.services-heading {
-  display: flex; justify-content: space-between; align-items: end;
-  gap: 30px; padding: 65px 0 40px;
+.value-card .value-mark,
+.value-card-clay .value-mark {
+  color: var(--blue);
 }
-.services-heading h2 {
-  font-family: var(--font-display); font-size: clamp(40px, 4.8vw, 64px);
-  font-weight: 400; line-height: 1.05; letter-spacing: -1.5px;
+
+.value-card h3 {
+  color: var(--white);
 }
-.services-heading p { max-width: 290px; color: var(--muted); font-size: 12px; line-height: 1.9; }
-.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.service-card {
-  min-height: 230px; position: relative; padding: 28px;
-  border: 1px solid rgba(238,237,232,.14);
-  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-  transition: transform .3s ease, border-color .3s ease;
+
+/* Единый цвет акцентов в заголовках */
+.intro-heading h2 em,
+.values-heading h2 em,
+.faq-heading h2 em,
+.gallery-heading h2 em,
+.statement-section h2 em,
+.contact-inner h2 em,
+.services-heading h2 em {
+  color: var(--blue);
 }
-.service-card:hover { transform: translateY(-5px); border-color: rgba(238,237,232,.38); }
-.service-number, .service-caption { color: var(--muted); font-size: 9px; letter-spacing: 2px; }
-.service-card h3 { margin: 42px 0 12px; font: 400 24px var(--font-display); color: var(--white); }
-.service-card p { max-width: 270px; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.service-caption { position: absolute; right: 26px; bottom: 25px; }
-.services-note { margin-top: 20px; color: #85847e; font-size: 10px; letter-spacing: .4px; }
-#services, #about, #faq, #gallery, #contacts { scroll-margin-top: 105px; }
+
+/* Ссылки-якоря не прячутся под липкой шапкой */
+#services,
+#about,
+#faq,
+#gallery,
+#contacts {
+  scroll-margin-top: 105px;
+}
+
+/* Плавное появление элементов при прокрутке; класс добавляет script.js */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ненавязчивые переходы для интерактивных элементов */
+.nav-link,
+.button,
+.value-card,
+.service-card,
+.gallery-card img {
+  will-change: auto;
+}
 
 @media (max-width: 1000px) {
-  .navigation { gap: 5px; }
-  .nav-link { padding: 9px 9px; font-size: 8px; }
-}
-@media (max-width: 760px) {
-  .services-section { padding: 65px 4% 80px; }
-  .services-heading { display: block; padding: 45px 0 30px; }
-  .services-heading p { margin-top: 18px; }
-  .services-grid { grid-template-columns: 1fr; }
-  .service-card { min-height: 205px; }
-  #services, #about, #faq, #gallery, #contacts { scroll-margin-top: 85px; }
-}
-
-/* === ТОЧЕЧНЫЕ ИСПРАВЛЕНИЯ === */
-
-/* 1. Пункт «Главная» — такая же рамка, как у остальных */
-.nav-link.active {
-  color: var(--muted);
-  border: 1px solid rgba(238, 237, 232, .28);
-  background: transparent;
-  box-shadow: none;
-}
-
-/* 2. При наведении текст остаётся хорошо виден,
-   свечение становится мягче */
-.nav-link:hover {
-  color: #ffffff;
-  background: rgba(130, 153, 168, .22);
-  border-color: rgba(130, 153, 168, .65);
-  box-shadow: 0 0 8px rgba(130, 153, 168, .16);
-  transform: translateY(-1px);
-}
-
-/* 3. Убираем нижнюю надпись, которая может
-   пересекаться с кнопкой «Записаться» */
-.hero-bottom span:nth-child(2) {
-  display: none;
-}
-
-/* === МЯГКИЙ БЕЛЫЙ НЕОН ДЛЯ МЕНЮ === */
-
-.nav-link {
-  color: #e8e7e2;
-  border: 1px solid rgba(238, 237, 232, 0.35);
-  transition: all 0.3s ease;
-}
-
-/* Одинаковая рамка у всех пунктов, включая «Главная» */
-.nav-link.active {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 0 7px rgba(255, 255, 255, 0.12);
-}
-
-/* Неоновая подсветка при наведении */
-.nav-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
-  border-color: #ffffff;
-  box-shadow:
-    0 0 5px rgba(255, 255, 255, 0.65),
-    0 0 12px rgba(255, 255, 255, 0.35),
-    inset 0 0 5px rgba(255, 255, 255, 0.12);
-  transform: translateY(-1px);
-}
-
-/* Убираем именно надпись EST. IN STYLE,
-   которая может налезать на кнопку */
-.hero-bottom span:first-child {
-  display: none;
-}
-
-.hero-bottom span:first-child {
-  display: none !important;
-}
-
-/* === АДАПТАЦИЯ ГЛАВНОГО ФОТО ДЛЯ ТЕЛЕФОНА === */
-
-max-width: 600px {
-  .hero {
-    background-position: center center;
+  .services-grid {
+    gap: 10px;
   }
+  .service-card {
+    padding: 24px;
+  }
+}
 
+@media (max-width: 760px) {
+  .services-section {
+    padding: 65px 4% 80px;
+  }
+  .services-heading {
+    display: block;
+    padding: 45px 0 30px;
+  }
+  .services-heading p {
+    margin-top: 18px;
+  }
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    min-height: 205px;
+  }
+  .reveal {
+    transform: translateY(14px);
+    transition-duration: .55s;
+  }
   .hero-image {
     background-position: center center;
     background-size: cover;
   }
+}
+
+@media (max-width: 390px) {
+  .site-shell {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 42px);
+  }
+  .hero-content {
+    margin-left: 4%;
+  }
+  .hero-actions {
+    gap: 8px;
+  }
+  .button {
+    padding: 13px 12px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* На телефонах убираем залипающий hover */
+hover: none, (pointer: coarse) {
+  .nav-link:hover {
+    color: var(--muted);
+    background: transparent;
+    border-color: rgba(238,237,232,.28);
+    transform: none;
+  }
+
+  .hero-actions .button-main:hover,
+  .hero-actions .button-secondary:hover {
+    background: #e8e7e2;
+    color: #151515;
+    border-color: #e8e7e2;
+    transform: none;
+    box-shadow: 0 4px 0 #aaa9a3;
+  }
+
+  .contact-button:hover {
+    filter: none;
+    transform: none;
+  }
+
+  .nav-link:active,
+  .hero-actions .button-main:active,
+  .hero-actions .button-secondary:active,
+  .contact-button:active {
+    opacity: .78;
+  }
+}
+
+/* Визуальная реакция кнопок на касание */
+hover: none and (pointer: coarse) {
+  button:active,
+  a:active,
+  .button:active,
+  [role="button"]:active {
+    filter: brightness(.82);
+    transform: scale(.96);
+    transition: transform .12s ease, filter .12s ease;
+  }
+}
+
+// При открытии сайта начинаем с самого верха
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.addEventListener("pageshow", () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+
+/* ===== БЕЛЫЕ ЗАГОЛОВКИ ===== */
+
+main h2,
+main h2 em {
+  color: #f1f0eb !important;
+}
+
+/* ===== ОБНОВЛЁННЫЙ БЛОК THE DETAILS MATTER ===== */
+
+.values-heading {
+  position: relative;
+  padding: 38px 40px;
+  margin-bottom: 32px;
+  border: 1px solid rgba(238, 237, 232, 0.18);
+  border-left: 2px solid #8299a8;
+  background:
+    radial-gradient(
+      ellipse at 10% 50%,
+      rgba(130, 153, 168, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.01)
+    );
+  overflow: hidden;
+}
+
+.values-heading::after {
+  content: "02";
+  position: absolute;
+  right: 28px;
+  bottom: -34px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(100px, 16vw, 190px);
+  line-height: 1;
+  color: rgba(238, 237, 232, 0.035);
+  pointer-events: none;
+}
+
+.values-heading h2 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 14px;
+  color: #f1f0eb !important;
+  letter-spacing: 0.035em;
+}
+
+.values-heading h2 em {
+  color: #f1f0eb !important;
+  font-style: normal;
+}
+
+.values-heading p {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  color: #aaa9a3;
+  line-height: 1.7;
+}
+
+/* Мобильная версия блока */
+max-width: 760px {
+  .values-heading {
+    padding: 28px 22px;
+    margin-bottom: 24px;
+  }
+
+  .values-heading::after {
+    right: 12px;
+    bottom: -18px;
+    font-size: 110px;
+  }
+}
+
+/* ===== ВСЕ ЗАГОЛОВКИ — БЕЛЫЕ ===== */
+
+h1,
+h2,
+h3,
+h1 em,
+h2 em,
+h3 em,
+.values-heading h2,
+.values-heading h2 em {
+  color: #f1f0eb !important;
+}
+
+/* ===== БЕЛАЯ ПОЛОСКА У THE DETAILS MATTER ===== */
+
+.values-heading {
+  border-left-color: #f1f0eb !important;
+}
+
+/* Если голубой цвет задан через псевдоэлемент */
+.values-heading::before {
+  background-color: #f1f0eb !important;
+  border-color: #f1f0eb !important;
 }
